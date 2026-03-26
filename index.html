@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Traceability System</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="images/Martinrea/Martinrea_icon.png" type="image/png">
+
+  <!-- Librerías CSS locales -->
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="assets/vendor/flatpickr/flatpickr.min.css">
+  <link rel="stylesheet" href="assets/vendor/toastr/toastr.min.css">
+  <link rel="stylesheet" href="assets/vendor/sweetalert2/sweetalert2.min.css">
+
+  <style>
+    /* Mini barra de progreso junto a "All:" */
+    .range-progress-wrap{
+      display:flex; align-items:center; gap:6px;
+    }
+    .range-progress-track{
+      position:relative; width:120px; height:8px;
+      background:rgba(0,0,0,0.1); border-radius:999px; overflow:hidden;
+    }
+    #range-progress-bar{
+      position:absolute; left:0; top:0; height:100%; width:0%;
+      background:#2980b9; transition:width .2s ease;
+    }
+    #range-progress-pct{
+      font-size:.85rem; opacity:.8; min-width:34px; text-align:right;
+    }
+    .range-progress-wrap.is-done #range-progress-bar{ background:#2ecc71; }
+    .range-progress-wrap.is-error #range-progress-bar{ background:#e74c3c; }
+  </style>
+
+  <style>
+    .range-length-hint{
+      margin-top:2px;
+      font-size:.9rem;
+      background:rgba(0,0,0,0.04);
+      padding:8px 10px;
+      border-radius:8px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    .range-length-hint.hidden{ display:none; }
+  </style>
+
+  <style>
+    /* === Heatmap horario (24 x N días) === */
+    .range-heatmap-wrap{
+      margin-top: 6px;
+    }
+    .range-heatmap-caption{
+      display:flex; align-items:center; gap:8px;
+      font-size:.85rem; opacity:.85;
+    }
+    .range-heatmap{
+      display:grid;
+      grid-template-columns: auto repeat(24, 10px); /* etiqueta de día + 24 horas */
+      gap: 2px 2px;
+      align-items:center;
+      margin-top:6px;
+    }
+    .hm-corner{ font-size:.65rem; opacity:.6; }
+    .hm-axis{
+      font-size:.65rem; text-align:center; opacity:.6;
+      line-height:1;
+    }
+    .hm-day{
+      font-size:.75rem; padding-right:4px; white-space:nowrap; opacity:.85;
+    }
+    .hm-cell{
+      width:10px; height:10px; border-radius:2px;
+      background: hsl(210 60% calc(92% - (var(--v) * 62%)));
+    }
+    .hm-cell.hm-fail{ outline:1px solid rgba(231,76,60,.6); }
+
+    .hm-legend{
+      display:flex; align-items:center; gap:6px; margin-top:4px;
+      font-size:.7rem; opacity:.8;
+    }
+    .hm-legend .bar{
+      width: 96px; height: 8px; border-radius: 3px;
+      background: linear-gradient(to right, hsl(210 60% 92%), hsl(210 60% 30%));
+    }
+  </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo-container">
+                    <a href="index.html">
+                    <img src="images\Vision\Vision_Logo_White.svg" alt="FTS Logo"></a>
+                </div>
+                <div class="header-text">
+                    <h1>Product Traceability System</h1>
+                </div>
+                <div class="logo-2">
+                    <a href="index.html">
+                    <img src="images\Martinrea\Martinrea_Logo.png" alt="FTS Logo 2"></a>
+                </div>    
+            </div>
+            
+        </header>
+
+        <main>
+            
+           <section class="search-section">
+    <div class="search-container">
+
+        <!-- Bloque unificado -->
+        <div class="search-row-unified">
+            <div class="input-group">
+                <input type="text" id="search-input" placeholder="Enter JSN or GOK code..." autocomplete="off">
+                <button id="search-button" type="button"><i class="fas fa-search"></i></button>
+                <button id="toggle-range-panel" type="button" title="Mostrar/ocultar búsqueda por rango">
+                    <i class="fas fa-sliders-h"></i>
+                </button>
+            </div>
+
+            <div class="input-group2 hidden">
+                <!-- Campo Start -->
+<input id="start-datetime" name="start-datetime"
+       class="search-input same-as-jsn-gok datetime-input"
+       type="text" placeholder="Start Date / Time" autocomplete="off" readonly>
+
+<!-- Campo End -->
+<input id="end-datetime" name="end-datetime"
+       class="search-input same-as-jsn-gok datetime-input"
+       type="text" placeholder="End Date / Time" autocomplete="off" readonly>
+
+
+                <button id="search-range-button" type="button"><i class="fas fa-calendar-day"></i> Search JSN by Range</button>
+            </div>
+
+
+        </div>
+        <!-- Fin bloque unificado -->
+
+        <div class="search-options">
+            <div class="search-type-options">
+                <label>
+                    <input type="radio" name="search-type" value="jsn" checked>
+                    <span>JSN</span>
+                </label>
+                <label>
+                    <input type="radio" name="search-type" value="gok">
+                    <span>GOK</span>
+                </label>
+            </div>
+            <div class="data-source-options">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="use-sample-data">
+                </label>
+            </div>
+        </div>
+    </div>
+            </section>
+
+            <!-- Resultados por rango (tarjetas) -->
+            <section id="range-results-section" class="range-results hidden">
+            <div class="range-results-header">
+                <h1><i class=""></i></h1>
+                <button id="close-range-results" class="close-range-btn" title="Close"><i class="fas fa-times"></i></button>
+
+            </div>
+
+            <div id="range-results-container" class="range-results-container">
+                <!-- Aquí se generarán las tarjetas -->
+            </div>
+            
+            </section>
+
+
+            <section class="results-section hidden" id="results-section">
+                <div class="loader" id="loader">
+                    <div class="spinner"></div>
+                </div>
+                <div class="results-container" id="results-container">
+                    <div class="results-header">
+                        <h2>Traceability Results</h2>
+                        <div id="back-to-range" class="hidden">
+                            <button class="btn-back">← Back to List</button>
+                        </div>
+                    </div>
+                
+
+                
+                    <div class="results-grid">
+                        <!-- Part Information Card -->
+                        <div class="card part-info">
+                            <div class="card-header">
+                                <h3><i class="fas fa-info-circle"></i> Part Information</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="info-grid">
+                                    <div class="info-item">
+                                        <span class="label">JSN:</span>
+                                        <span class="value" id="part-jsn">-</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="label">GOK:</span>
+                                        <span class="value" id="part-gok">-</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="label">Category:</span>
+                                        <span class="value" id="part-category">-</span>
+                                    </div>
+                                    <div class="info-item" style="display: none;">
+                                        <span class="label">Description:</span>
+                                        <span class="value" id="part-description">-</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <div class="label">ZPL:</div>
+                                        <div class="value zpl-container">
+                                            <div id="zpl-preview-wrapper" class="zpl-preview-wrapper">
+                                                <span id="part-zpl-preview" class="zpl-preview">...</span>
+                                                <button id="toggle-zpl" class="toggle-part-details">View more</button>
+                                            </div>
+                                            <pre id="part-zpl" class="hidden"></pre>
+                                            <button id="toggle-zpl-collapse" class="toggle-part-details hidden">View less</button>
+                                        </div>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="label">Created:</span>
+                                        <span class="value" id="part-timestamp">-</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Station Information Card -->
+                        <div class="card station-info">
+                            <div class="card-header">
+                                <h3><i class="fas fa-industry"></i> Current Station</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="info-grid">
+                                    <div class="info-item">
+                                        <span class="label">Group:</span>
+                                        <span class="value" id="station-group">-</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="label">Station:</span>
+                                        <span class="value" id="station-name">-</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="label">Station ID:</span>
+                                        <span class="value" id="station-id">-</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="label">Previous Stations:</span>
+                                        <span class="value" id="prev-stations">-</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="label">Expected Marriages:</span>
+                                        <span class="value" id="expected-marriages">-</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Process Information Card -->
+                        <div class="card process-info">
+                            <div class="card-header">
+                                <h3><i class="fas fa-cogs"></i> Process Information</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="process-timeline" id="process-timeline">
+                                    <div class="empty-state">
+                                        <i class="fas fa-info-circle"></i>
+                                        <p>No process data available</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Marriage Information Card -->
+                        <div class="card marriage-info">
+                            <div class="card-header">
+                                <h3><i class="fas fa-link"></i> Marriage Information</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="marriage-container" id="marriage-container">
+                                    <div class="empty-state">
+                                        <i class="fas fa-info-circle"></i>
+                                        <p>No marriage data available</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                    
+                <div class="error-container hidden" id="error-container">
+                    <div class="error-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3>Error</h3>
+                    <p id="error-message">No part found with the provided JSN or GOK code.</p>
+                    <button id="try-again-button">Try Again</button>
+                </div>
+            </section>
+            
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <img src="images\FTS\FTS_Logo.svg" alt="FTS Logo" class="footer-logo">
+                <p>&copy; 2025 FTS Product Traceability System. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Agregado: JS de Flatpickr (necesario para que funcione el selector) -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+    (function () {
+    // Activa solo en dev/local
+    if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+        try {
+        const es = new EventSource('/dev/reload');
+        es.onmessage = function (e) {
+            // Recarga *completa* para garantizar estado coherente
+            location.reload();
+        };
+        } catch (err) { console.warn('Live reload disabled:', err); }
+    }
+    })();
+    </script>
+<script src="unknown_export_hook.js"></script>
+
+
+    
+<script>
+(function(){
+  if(!window.Swal || !Swal.fire) return;
+  const fire = Swal.fire.bind(Swal);
+  Swal.fire = function (a,b,c){
+    const o = (typeof a==='object' && a)? {...a} : {title:a, text:b, icon:c};
+    const prev = o.willOpen;
+    o.willOpen = (popup)=>{
+      try{
+        const actions = popup.querySelector('.swal2-actions');
+        if(actions){
+          actions.style.justifyContent='center';
+          actions.style.width='100%';
+          actions.style.gap='8px';
+          const btns = actions.querySelectorAll('.swal2-styled');
+          if(btns.length===1){ btns[0].style.marginLeft='auto'; btns[0].style.marginRight='auto'; }
+        }
+      }catch{}
+      if(typeof prev==='function') prev(popup);
+    };
+    o.customClass = { ...(o.customClass||{}), actions: 'swal2-actions-center' };
+    return fire(o);
+  };
+})();
+</script>
+
+
+<style>
+/* Nuclear: force-center SweetAlert2 actions regardless of theme */
+.swal2-container .swal2-actions,
+.swal2-popup .swal2-actions{ display:block !important; text-align:center !important; width:100% !important; }
+.swal2-container .swal2-actions .swal2-styled,
+.swal2-popup .swal2-actions .swal2-styled{ display:inline-block !important; margin-left:auto !important; margin-right:auto !important; float:none !important; }
+</style>
+<script src="script.js"></script>
+  <!-- Librerías JS locales (orden importante) -->
+  <script src="assets/vendor/flatpickr/flatpickr.min.js"></script>
+  <script src="assets/vendor/chartjs/chart.min.js"></script>
+  <script src="assets/vendor/toastr/toastr.min.js"></script>
+  <script src="assets/vendor/sweetalert2/sweetalert2.min.js"></script>
+  <script src="assets/vendor/xlsx/xlsx.full.min.js"></script>
+
+  <!-- Tu script principal -->
+  <script src="assets/js/script.js"></script>
+</body>
+
+</body>
+</html>

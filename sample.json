@@ -1,0 +1,144 @@
+{
+    "part": {
+        "id": 37885,
+        "gok": "OK",
+        "jsn": "1030370605251537493492",
+        "zpl": "^XA^FO15,40^BXN,4,200,,,,_,1^FH^FD[)>_1E06_1DY8460110100000X_1DP24063578_1D12V951639040_1DT2125157500003577_1E_04^FS^A0N,31,31^FO148,40^FD2406^FS^A0N,46,40^FO135,80^FD3578^FS^A0N,15,25^FO35,160^FD8460110100000X^FS^A0N,15,25^FO36,160^FD8460110100000X^FS^A0N,15,25^FO 15,174^FD2125157500003577^FS^A0N,15,25^FO 16,174^FD2125157500003577^FS^A0N,20,18^FO 135,130^FD951639040^FS^A0N,20,18^FO 136,130^FD951639040^FS^FS^PQ1,0,1,Y^XZ",
+        "jsn_catid": "0",
+        "timestamp": "2025-06-06T11:07:36.607573-06:00"
+    },
+    "catid": {
+        "jsn_catid": "0",
+        "description": ""
+    },
+    "process": [
+        {
+            "id": 51988,
+            "part_id": 37885,
+            "timestamp": "2025-06-06T10:14:35.333116-06:00",
+            "image_path": null,
+            "station_id": 174,
+            "result_data": null,
+            "station_name": "1583_1_R_INF",
+            "bypass_enable": null,
+            "result_status": null,
+            "container_serial": null,
+            "execute_function": null
+        },
+        {
+            "id": 52751,
+            "part_id": 37885,
+            "timestamp": "2025-06-06T11:02:43.21901-06:00",
+            "image_path": "",
+            "station_id": 167,
+            "result_data": "2:FLOW:   0.5273148417sccm:10000;2:PRESSURE:  24.9975776672psig:10000;2:ID_CTS:16372:10000;",
+            "station_name": "826_R_1A_SUP",
+            "bypass_enable": 0,
+            "result_status": 10000,
+            "container_serial": "",
+            "execute_function": 3
+        },
+        {
+            "id": 52645,
+            "part_id": 37885,
+            "timestamp": "2025-06-06T10:55:25.557411-06:00",
+            "image_path": "",
+            "station_id": 171,
+            "result_data": "25:Time1Left:45.0 seg:10000;25:Power1Left: 80 %:10000;25:Time2Left:50.0 seg:10000;25:Power2Left: 74 %:10000;25:Time3Left:80.0 seg:10000;25:Power3Left: 70 %:10000;25:Time4Left:0.0 seg:10000;25:Power4Left:  0 %:10000;25:FreqLeft:0.4 khz:10000;25:FN2Left:0.0 ft3/h:10000;25:PowerLeft:0.0 %:10000;25:Time1Right:50.0 seg:10000;25:Power1Right: 85 %:10000;25:Time2Right:50.0 seg:10000;25:Power2Right: 80 %:10000;25:Time3Right:105.0 seg:10000;25:Power3Right: 75 %:10000;25:Time4Right:0.0 seg:10000;25:Power4Right:  0 %:10000;25:FreqRight:0.6 khz:10000;25:FN2Right:0.0 ft3/h:10000;25:PowerRight:0.0 %:10000;",
+            "station_name": "1583_3_R_SUP",
+            "bypass_enable": 0,
+            "result_status": 10000,
+            "container_serial": "",
+            "execute_function": 3
+        },
+        {
+            "id": 52831,
+            "part_id": 37885,
+            "timestamp": "2025-06-06T11:07:36.607573-06:00",
+            "image_path": "",
+            "station_id": 110,
+            "result_data": "12:BRAKET_1:OK:10000;12:BRAKET_2:OK:10000;12:BRAKET_3:OK:10000;12:BRAKET_4:OK:10000;12:BRAKET_5:OK",
+            "station_name": "1587_2_R",
+            "bypass_enable": 0,
+            "result_status": 10000,
+            "container_serial": "BRAKET LOWER :99999;BRAKET UPPER:88888;CLIP SPACER :77777;GROMMET LOWER:66666;GROMMET UPPER:555555",
+            "execute_function": 3
+        },
+        {
+            "id": 52646,
+            "part_id": 37885,
+            "timestamp": "2025-06-06T10:55:25.557411-06:00",
+            "image_path": "",
+            "station_id": 171,
+            "result_data": "25:Time1Left:45.0 seg:10000;25:Power1Left: 80 %:10000;25:Time2Left:50.0 seg:10000;25:Power2Left: 74 %:10000;25:Time3Left:80.0 seg:10000;25:Power3Left: 70 %:10000;25:Time4Left:0.0 seg:10000;25:Power4Left:  0 %:10000;25:FreqLeft:0.4 khz:10000;25:FN2Left:0.0 ft3/h:10000;25:PowerLeft:0.0 %:10000;25:Time1Right:50.0 seg:10000;25:Power1Right: 85 %:10000;25:Time2Right:50.0 seg:10000;25:Power2Right: 80 %:10000;25:Time3Right:105.0 seg:10000;25:Power3Right: 75 %:10000;25:Time4Right:0.0 seg:10000;25:Power4Right:  0 %:10000;25:FreqRight:0.6 khz:10000;25:FN2Right:0.0 ft3/h:10000;25:PowerRight:0.0 %:10000;",
+            "station_name": "1583_3_R_SUP",
+            "bypass_enable": 0,
+            "result_status": 10000,
+            "container_serial": "",
+            "execute_function": 3
+        },
+        {
+            "id": 52647,
+            "part_id": 37885,
+            "timestamp": "2025-06-06T10:55:25.557411-06:00",
+            "image_path": "",
+            "station_id": 171,
+            "result_data": "25:Time1Left:45.0 seg:10000;25:Power1Left: 80 %:10000;25:Time2Left:50.0 seg:10000;25:Power2Left: 74 %:10000;25:Time3Left:80.0 seg:10000;25:Power3Left: 70 %:10000;25:Time4Left:0.0 seg:10000;25:Power4Left:  0 %:10000;25:FreqLeft:0.4 khz:10000;25:FN2Left:0.0 ft3/h:10000;25:PowerLeft:0.0 %:10000;25:Time1Right:50.0 seg:10000;25:Power1Right: 85 %:10000;25:Time2Right:50.0 seg:10000;25:Power2Right: 80 %:10000;25:Time3Right:105.0 seg:10000;25:Power3Right: 75 %:10000;25:Time4Right:0.0 seg:10000;25:Power4Right:  0 %:10000;25:FreqRight:0.6 khz:10000;25:FN2Right:0.0 ft3/h:10000;25:PowerRight:0.0 %:10000;",
+            "station_name": "1583_3_R_SUP",
+            "bypass_enable": 0,
+            "result_status": 10000,
+            "container_serial": "",
+            "execute_function": 3
+        },
+        {
+            "id": 52835,
+            "part_id": 37885,
+            "timestamp": "2025-06-06T11:07:36.607573-06:00",
+            "image_path": "",
+            "station_id": 110,
+            "result_data": "12:BRAKET_1:OK:10000;12:BRAKET_2:OK:10000;12:BRAKET_3:OK:10000;12:BRAKET_4:OK:10000;12:BRAKET_5:OK",
+            "station_name": "1587_2_R",
+            "bypass_enable": 0,
+            "result_status": 10000,
+            "container_serial": "BRAKET LOWER :99999;BRAKET UPPER:88888;CLIP SPACER :77777;GROMMET LOWER:66666;GROMMET UPPER:555555",
+            "execute_function": 3
+        }
+    ],
+    "station": {
+        "group_id": 3,
+        "station_id": 110,
+        "station_name": "1587_2_R",
+        "prev_stations": [],
+        "expected_marriage_count": null
+    },
+    "marriage": [
+        {
+            "jsn": "1030370605251537493492",
+            "lead_jsn": "1030370605251537493492",
+            "timestamp": "2025-06-06T10:14:35.333116-06:00"
+        },
+        {
+            "jsn": "1030370605252313135117",
+            "lead_jsn": "1030370605251537493492",
+            "timestamp": "2025-06-06T10:53:46.857585-06:00"
+        },
+        {
+            "jsn": "1030360605251651051671",
+            "lead_jsn": "1030370605251537493492",
+            "timestamp": "2025-06-06T10:53:52.168879-06:00"
+        },
+        {
+            "jsn": "1030370606250109320255",
+            "lead_jsn": "1030370605251537493492",
+            "timestamp": "2025-06-06T10:53:53.467531-06:00"
+        }
+    ],
+    "lead_jsn_list": {
+        "lead_jsn": "1030370605251537493492",
+        "timestamp": "2025-06-06T10:14:35.333116-06:00"
+    },
+    "station_group": {
+        "group_id": 3,
+        "group_name": "ASSY"
+    }
+}

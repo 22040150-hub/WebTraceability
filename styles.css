@@ -1,0 +1,3451 @@
+/* Base Styles and Variables */
+:root {
+    --primary-color: #1a2a3a;
+    --secondary-color: #0078d4;
+    --accent-color: #e74c3c;
+    --success-color: #2ecc71;
+    --warning-color: #f39c12;
+    --light-color: #f8f9fa;
+    --dark-color: #2d3748;
+    --text-color: #333;
+    --border-radius: 8px;
+    --box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --header-gradient: linear-gradient(135deg, var(--primary-color), #0d1b2a);
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-family);
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: #f5f7fa;
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header Styles */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 15px 0;
+    background: var(--header-gradient);
+    color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="none" width="100" height="100"/><path fill="rgba(255,255,255,0.05)" d="M30,10L80,90M40,10L90,90M50,10L100,90M60,10L110,90M70,10L120,90M10,20L60,100M10,30L70,100M10,40L80,100M10,50L90,100M10,60L100,100"/></svg>');
+    opacity: 0.3;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+.logo-container {
+    margin-right: 20px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    top: 1px;
+    left: -150px;
+}
+
+.logo-container img {
+    max-width: 190px;
+    max-height: 190px;
+    margin-left: -270px;
+}
+
+
+
+.logo-2 img {
+    
+    max-width: 100px;
+    max-height: 100px;
+}
+
+header {
+    position: relative; /* Necesario para posicionar el logo 2 dentro del header */
+}
+
+.logo-2 {
+    position: absolute;
+    top:  -6.5px;      /* Puedes ajustar esto según necesites */
+    right: 20px;    /* Pega el logo al borde derecho */
+}
+
+.logo-2 img {
+    max-width: 110px;
+    max-height: 110px;
+}
+
+.header-text {
+    text-align: left;
+    margin-left: -100px;
+}
+
+header h1 {
+    color: white;
+    margin-bottom: 10px;
+    font-size: 2.2rem;
+    font-weight: 600;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    margin-left: -30px;
+}
+
+header p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1rem;
+}
+
+header h1 i {
+    margin-right: 10px;
+    color: var(--light-color);
+}
+
+/* Search Section Styles */
+.search-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 10px 10px;
+    background-color: #fff;
+    border-radius: 6px;
+    width: fit-content; /* o un tamaño fijo si lo prefieres */
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
+    
+}
+
+.search-input {
+    border: none;
+    outline: none;
+    font-size: 0.95rem;
+    padding: 4px 10px;
+    height: 32px;
+    line-height: 32px;
+    width: 120px;
+    border-radius: 6px 0 0 6px;
+}
+
+.search-btn {
+    background: #162434;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    padding: 0 12px;
+    height: 32px;
+    border-radius: 0 6px 6px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+.input-group {
+    display: flex;
+    margin-bottom: 15px;
+}
+
+.input-group input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius) 0 0 var(--border-radius);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+.input-group button {
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 0 25px;
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: var(--transition);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.input-group button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+}
+
+.input-group button:hover {
+    background-color: #0062b1;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.input-group button:hover::before {
+    transform: translateX(0);
+}
+
+.input-group button i {
+    margin-right: 5px;
+}
+
+.search-options {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.search-type-options {
+    display: none;
+}
+
+.search-type-options label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.search-options input[type="radio"] {
+    margin-right: 5px;
+}
+
+/* Toggle Switch Styles */
+.toggle-switch {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+    background-color: #ccc;
+    border-radius: 34px;
+    margin-right: 10px;
+    transition: var(--transition);
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+input:checked + .toggle-slider {
+    background-color: var(--secondary-color);
+}
+
+input:checked + .toggle-slider:before {
+    transform: translateX(26px);
+}
+
+.toggle-label {
+    font-size: 0.9rem;
+    color: var(--dark-color);
+}
+
+/* Results Section Styles */
+.results-section {
+    margin-top: 30px;
+    transition: var(--transition);
+}
+
+.results-container {
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    position: relative;
+}
+
+.results-header {
+    background: var(--header-gradient);
+    color: white;
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.results-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="none" width="100" height="100"/><path fill="rgba(255,255,255,0.05)" d="M30,10L80,90M40,10L90,90M50,10L100,90M60,10L110,90M70,10L120,90M10,20L60,100M10,30L70,100M10,40L80,100M10,50L90,100M10,60L100,100"/></svg>');
+    opacity: 0.3;
+}
+
+.results-header h2 {
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+.actions button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.1rem;
+    margin-left: 15px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.actions button:hover {
+    color: var(--light-color);
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    gap: 15px;
+    padding: 15px;
+    height: 100%;
+    overflow: hidden;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    user-select: none; 
+}
+
+/* Card Styles */
+.card {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    transition: var(--transition);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    cursor: grab;
+    position: relative;
+    z-index: 1;
+    resize: both;
+    min-width: 300px;
+    min-height: 200px;
+    max-width: 100%;
+    max-height: 100%;
+    overflow: auto;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+
+    pointer-events: auto;
+    -webkit-user-drag: none;
+    position: relative;
+    cursor: default !important;
+
+    resize: none !important;   /* Desactiva la función de redimensionar */
+    overflow: hidden;          /* Oculta cualquier control de redimensionamiento */
+}
+
+.card::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    right: 3px;
+    width: 12px;
+    height: 12px;
+    background: linear-gradient(135deg, transparent 50%, var(--secondary-color) 50%);
+    border-radius: 0 0 var(--border-radius) 0;
+    pointer-events: none;
+    opacity: 0.7;
+    display: none;
+}
+
+/* Posicionamiento específico de tarjetas */
+.part-info {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+    min-height: 200px;
+}
+
+.station-info {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+    min-height: 200px;
+}
+
+.marriage-info {
+    grid-column: 3 / 4;
+    grid-row: 1 / 2;
+    min-height: 200px;
+}
+
+.process-info {
+    grid-column: 1 / 4;
+    grid-row: 2 / 3;
+    min-height: 300px;
+}
+
+.card:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.card.dragging {
+    opacity: 0.8;
+    cursor: grabbing;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    transform: scale(1.02);
+}
+
+.card-placeholder {
+    background-color: rgba(0, 0, 0, 0.05);
+    border: 2px solid var(--primary-color-light);
+    border-radius: var(--border-radius);
+    min-height: 100px;
+    transition: all 0.2s ease;
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.05);
+}
+
+.card-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+    color: white;
+    padding: 14px 18px;
+    font-size: 1rem;
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px 12px 0 0;
+}
+
+.card-header::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--secondary-color);
+    opacity: 0.8;
+}
+
+.card-header h3 {
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+
+.card-header h3 i {
+    margin-right: 8px;
+}
+
+.card-body {
+    padding: 28px;
+    flex: 1;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Info Grid Styles */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 6px 10px;
+    flex: 1;
+    width: 100%;
+    min-height: 120px;
+    align-content: start;
+}
+
+.info-item {
+    background-color: rgba(0, 0, 0, 0.02);
+    padding: 8px 10px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    min-height: 32px;
+}
+
+.info-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+}
+
+.info-item .label {
+    font-weight: 600;
+    color: var(--dark-color);
+    font-size: 0.85rem;
+    opacity: 0.85;
+    white-space: nowrap;
+    min-width: fit-content;
+}
+
+.info-item .value {
+    color: var(--text-color);
+    word-break: break-word;
+    font-size: 0.9rem;
+    flex: 1;
+}
+
+/* Process Timeline Styles */
+.process-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: none;
+    height: 100%;
+    overflow-y: hidden;
+    padding: 5px 12px 20px 8px; /* aumentamos padding inferior */
+    position: relative;
+    flex: 1;
+}
+
+.process-item {
+    display: flex;
+    padding-left: 15px;
+    position: relative;
+    border-radius: var(--border-radius);
+    transition: transform 0.2s ease;
+}
+
+.process-item:hover {
+    transform: translateX(1px);
+}
+
+.process-item::after {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: 17px;
+    width: 3px;
+    height: calc(100% + 12px);
+    background-color: var(--secondary-color);
+    z-index: 0;
+    border-radius: 8px;
+}
+
+.process-item:before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 0;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background-color: var(--secondary-color);
+    border: 2px solid white;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.1);
+    z-index: 1;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.process-item:hover::before {
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+/* FINAL REDONDEADO PARA EL ÚLTIMO ITEM */
+.process-item:last-child::after {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: 17px;
+    width: 3px;
+    height: calc(100% - 17px);
+    background-color: var(--secondary-color); /* Este se sobrescribe por clase */
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    z-index: 0;
+}
+
+/* ESTADOS CON COLOR DINÁMICO */
+.process-item.success::after {
+    background-color: var(--success-color);
+}
+
+.process-item.warning::after {
+    background-color: var(--warning-color);
+}
+
+.process-item.error::after {
+    background-color: var(--accent-color);
+}
+
+.process-item.default::after {
+    background-color: var(--secondary-color);
+}
+
+.process-item.success:last-child::after {
+    background-color: var(--success-color);
+}
+
+.process-item.warning:last-child::after {
+    background-color: var(--warning-color);
+}
+
+.process-item.error:last-child::after {
+    background-color: var(--accent-color);
+}
+
+/* DOT DE COLORES */
+.process-item.success:before {
+    background-color: var(--success-color);
+}
+
+.process-item.warning:before {
+    background-color: var(--warning-color);
+}
+
+.process-item.error:before {
+    background-color: var(--accent-color);
+}
+
+/* HOVER LINEA */
+.process-item:not(:last-child):hover::after {
+    left: -25px;
+    width: 3px;
+    border-radius: 8px;
+    background-color: var(--secondary-color);
+    opacity: 1;
+}
+
+.process-item:last-child:hover::after {
+    width: 3px;
+    background-color: inherit;
+    opacity: 1;
+}
+
+/* BORDE IZQUIERDO DE CADA ITEM SEGÚN ESTADO */
+.process-item.success {
+    border-left-color: var(--success-color);
+    
+}
+
+.process-item.warning {
+    border-left-color: var(--warning-color);
+}
+
+.process-item.error {
+    border-left-color: var(--accent-color);
+}
+
+/* CONTENIDO */
+.process-content {
+    flex: 1;
+    background-color: #f8f9fa;
+    padding: 10px 12px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    border: 1px solid #eaeaea;
+    transition: all 0.2s ease;
+    border-radius: var(--border-radius);
+}
+
+/* REDONDEO EN EL ÚLTIMO CUADRO */
+.process-item:last-child .process-content {
+    border-radius: var(--border-radius);
+
+}
+
+.process-content:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+}
+
+.process-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+}
+
+.process-station {
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.process-time {
+    color: #7f8c8d;
+    font-size: 0.8rem;
+}
+
+.process-details {
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.process-data {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed #e1e4e8;
+    font-family: monospace;
+    font-size: 0.85rem;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+
+
+/* Marriage Container Styles */
+.marriage-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex: 1;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.marriage-item {
+    display: flex;
+    align-items: center;
+    background-color: #f8f9fa;
+    padding: 12px;
+    border-radius: var(--border-radius);
+    border-left: 3px solid var(--secondary-color);
+}
+
+.marriage-icon {
+    margin-right: 15px;
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+}
+
+.marriage-details {
+    flex: 1;
+}
+
+.marriage-jsn {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.marriage-time {
+    font-size: 0.85rem;
+    color: #7f8c8d;
+}
+
+/* Empty State Styles */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    color: #95a5a6;
+    text-align: center;
+}
+
+.empty-state i {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+/* Error Container Styles */
+.error-container {
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 30px;
+    text-align: center;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.error-icon {
+    font-size: 3rem;
+    color: var(--accent-color);
+    margin-bottom: 15px;
+}
+
+.error-container h3 {
+    color: var(--accent-color);
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+.error-container p {
+    margin-bottom: 20px;
+    color: #7f8c8d;
+}
+
+#try-again-button {
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+#try-again-button:hover {
+    background-color: #2980b9;
+}
+
+/* Loader Styles */
+.loader {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(52, 152, 219, 0.2);
+    border-radius: 50%;
+    border-top-color: var(--secondary-color);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Utility Classes */
+.hidden {
+    display: none;
+}
+
+/* Footer Styles */
+footer {
+    text-align: center;
+    margin-top: 50px;
+    padding: 25px 0;
+    color: var(--dark-color);
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    position: relative;
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: var(--secondary-color);
+    opacity: 0.7;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer-logo {
+    width: 85px;
+    height: 85px;
+    margin-bottom: 10px;
+    opacity: 0.8;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .input-group {
+        flex-direction: column;
+    }
+    
+    .input-group input {
+        border-radius: var(--border-radius) var(--border-radius) 0 0;
+    }
+    
+    .input-group button {
+        border-radius: 0 0 var(--border-radius) var(--border-radius);
+        padding: 12px;
+    }
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background-color: white;
+    }
+    
+    .container {
+        max-width: 100%;
+        padding: 0;
+    }
+    
+    .search-section, .actions, footer, #try-again-button {
+        width: 100%;
+        display: none;
+    }
+    
+    .results-section {
+        margin-top: 0;
+    }
+    
+    .card {
+        box-shadow: none;
+        page-break-inside: avoid;
+    }
+    
+    .card-header {
+        background-color: #f1f1f1 !important;
+        color: black !important;
+    }
+    
+    .results-header {
+        background-color: #f1f1f1 !important;
+        color: black !important;
+    }
+}
+
+.process-item.success:hover {
+    box-shadow: inset 4px 0 0 var(--success-color);
+    background-color: rgba(46, 204, 113, 0.05); /* verde suave */
+}
+
+.process-item.warning:hover {
+    box-shadow: inset 4px 0 0 var(--warning-color);
+    background-color: rgba(243, 156, 18, 0.06); /* naranja suave */
+}
+
+.process-item.error:hover {
+    box-shadow: inset 4px 0 0 var(--accent-color);
+    background-color: rgba(231, 76, 60, 0.06); /* rojo suave */
+}
+
+.process-item.default:hover {
+    box-shadow: inset 4px 0 0 var(--secondary-color);
+    background-color: rgba(0, 120, 212, 0.05); /* azul suave */
+}
+
+.process-item.warning {
+    
+    color: orange;
+}
+
+.process-item.failed {
+    
+    color: rgb(142, 0, 0);
+}
+
+.toggle-details-btn {
+    background: none;
+    border: none;
+    color: #162434;
+    font-size: 0.9rem;
+    padding: 0;
+    margin-top: 10px;
+    cursor: pointer;
+    text-decoration: underline;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.toggle-details-btn:hover {
+    color: #162434;
+}
+
+.process-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.header-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.process-details {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    margin-top: 4px;
+}
+
+.toggle-part-details {
+    background: none;
+    border: none;
+    color: var(--secondary-color);
+    font-size: 0.85rem;
+    padding: 0;
+    margin-top: 4px;
+    cursor: pointer;
+    text-decoration: underline;
+    transition: color 0.2s ease;
+}
+
+.toggle-part-details:hover {
+    color: #004f8f;
+}
+
+.toggle-wrapper {
+    width: 100%;
+    text-align: left;
+    margin-top: 4px;
+}
+
+.hidden {
+    display: none;
+}
+
+#part-zpl {
+    white-space: pre-wrap; /* esto asegura que los \n se respeten */
+    word-break: break-word; /* en caso de líneas largas */
+    background-color: #f4f4f4;
+    padding: 10px;
+    border-radius: 5px;
+    font-family: monospace;
+    background-color:  rgba(0, 0, 0, 0.02);
+}
+
+/* Estilo para el preformateado con diseño consistente */
+.styled-pre {
+  white-space: pre-wrap;         /* Conserva los saltos de línea */
+  word-break: break-word;        /* Rompe líneas largas */
+  background-color: #fff;        /* Mismo fondo que tus tarjetas */
+  color: #333;                   /* Mismo color que el texto principal */
+  font-family: inherit;          /* Hereda el tipo de letra global */
+  font-size: 14px;               /* Ajusta si es necesario */
+  border: 1px solid #ddd;        /* Borde suave como el resto */
+  border-radius: 6px;
+  padding: 10px;
+  margin-top: 10px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05); /* Ligera sombra como otras cards */
+}
+
+/* Estilo para el enlace Ver más/Ver menos */
+.toggle-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 14px;
+  color: #007bff;                /* Azul tipo Bootstrap */
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.toggle-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zpl-preview {
+  font-family: monospace;
+  font-size: 0.9rem;
+  color: var(--text-color);
+}
+
+.zpl-container {
+  display: flex;
+  flex-direction: column; /* columna, para que el botón esté debajo */
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.zpl-container pre {
+  margin: 0;
+  font-family: monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background-color: rgba(0, 0, 0, 0.02);
+  padding: 8px;
+  border-radius: 6px;
+  width: 100%;
+}
+
+.toggle-part-details {
+  align-self: flex-start; /* botón alineado a la izquierda */
+  font-size: 0.85rem;
+  color: var(--secondary-color);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.zpl-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zpl-preview-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  font-family: monospace;
+  font-size: 0.9rem;
+}
+
+.zpl-preview {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+#part-zpl {
+  font-family: monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background-color: rgba(0, 0, 0, 0.02);
+  padding: 8px;
+  border-radius: 6px;
+  width: 100%;
+}
+
+.toggle-part-details {
+  font-size: 0.85rem;
+  color: var(--secondary-color);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  white-space: nowrap;
+  align-self: flex-start;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.search-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 5px;
+}
+
+/* -----------------------------
+   Mejoras visuales: Search by Range
+   Reemplazar/añadir en styles.css
+   ----------------------------- */
+
+/* Wrapper general para el filtro por rango */
+.input-group2 {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  gap: 12px;
+  align-items: end;
+  padding: 12px;
+  background-color: rgba(26,42,58,0.03); /* sutil fondo con mismo tono */
+  border: 1px solid rgba(26,42,58,0.06);
+  border-radius: calc(var(--border-radius) + 2px);
+  box-shadow: 0 4px 10px rgba(10, 20, 30, 0.03);
+  margin-left: 12px;           /* separación respecto al input principal */
+  min-width: 420px;
+}
+
+/* Campo individual (label + input) */
+.input-group2 .date-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 200px;
+}
+
+/* Label pequeño por encima del input */
+.input-group2 .date-field label {
+  font-size: 0.78rem;
+  color: var(--dark-color);
+  opacity: 0.9;
+  font-weight: 600;
+}
+
+/* Inputs datetime */
+.input-group2 .date-field input[type="datetime-local"] {
+  padding: 8px 10px;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 8px;
+  background-color: #fff;
+  font-size: 0.95rem;
+  transition: box-shadow 0.18s ease, border-color 0.18s ease;
+  box-shadow: none;
+}
+
+.input-group2 .date-field input[type="datetime-local"]:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 4px 8px rgba(0,120,212,0.08);
+  outline: none;
+}
+
+/* Separador vertical opcional (estético) */
+.input-group2 .sep {
+  width: 1px;
+  height: 42px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.02));
+  justify-self: center;
+  border-radius: 2px;
+}
+
+/* Botón de búsqueda por rango */
+.input-group2 button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--secondary-color);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: 0 6px 14px rgba(0,120,212,0.12);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  white-space: nowrap;
+}
+
+.input-group2 button i { 
+  font-size: 0.95rem;
+}
+
+/* Hover / active */
+.input-group2 button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0,120,212,0.16);
+  background: #0062b1; /* tono más oscuro */
+}
+
+/* Cuando haya poco espacio, apilar verticalmente */
+@media (max-width: 880px) {
+  .input-group2 {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    min-width: 0;
+    margin-left: 0;
+  }
+
+  .input-group2 .date-field {
+    min-width: 0;
+  }
+
+  .input-group2 .sep { display: none; }
+}
+
+
+.filter-button {
+    background-color: #4CAF50; /* Color verde */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.filter-button:hover {
+    background-color: #45a049;
+}
+
+/* Estilo para el cuadro de filtro */
+.filter-options {
+    display: none;
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #f4f4f4;
+    border-radius: 5px;
+}
+
+.filter-options label {
+    margin-right: 10px;
+}
+
+.filter-options input[type="time"] {
+    margin-right: 20px;
+    padding: 5px;
+}
+
+.filter-options button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.filter-options button:hover {
+    background-color: #45a049;
+}
+
+/* Cuando el filtro está visible */
+.filter-options.hidden {
+    display: none;
+}
+
+.filter-options.visible {
+    display: block;
+}
+
+
+/*////////////////////////////////////////////////*/
+.result-item {
+    background-color: #f0f0f0;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+}
+
+.result-item p {
+    margin: 0;
+}
+
+.date-range-filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+/* Contenedor unificado de búsqueda */
+.search-bar {
+    display: grid;
+    grid-template-columns: minmax(250px, 1fr) auto minmax(200px, 1fr) minmax(200px, 1fr) auto;
+    gap: 12px;
+    align-items: end;
+    padding: 14px;
+    background-color: rgba(26,42,58,0.03);
+    border: 1px solid rgba(26,42,58,0.06);
+    border-radius: calc(var(--border-radius) + 2px);
+    box-shadow: 0 4px 10px rgba(10, 20, 30, 0.03);
+}
+
+/* Campos generales */
+.search-bar .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.search-bar label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--dark-color);
+    opacity: 0.9;
+}
+
+/* Campo JSN/GOK con botón inline */
+.field-inline {
+    display: flex;
+    gap: 6px;
+}
+
+.field-inline input {
+    flex: 1;
+    padding: 8px 10px;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.field-inline button {
+    background: var(--secondary-color);
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 8px rgba(0,120,212,0.12);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.field-inline button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 14px rgba(0,120,212,0.16);
+}
+
+/* Botón de búsqueda por rango */
+#search-range-button {
+    background: #1a2a3a;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 6px 14px rgba(0,120,212,0.12);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    margin-top: 0px;
+}
+
+#search-range-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,120,212,0.16);
+    background: #14212d;
+}
+
+/* Separador vertical */
+.sep {
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.02));
+    border-radius: 2px;
+}
+
+/* Inputs datetime */
+.search-bar input[type="datetime-local"] {
+    padding: 8px 10px;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.search-bar input[type="datetime-local"]:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 4px 8px rgba(0,120,212,0.08);
+    outline: none;
+}
+
+/* Responsive: apilar en pantallas pequeñas */
+@media (max-width: 900px) {
+    .search-bar {
+        grid-template-columns: 1fr;
+    }
+    .sep { display: none; }
+}
+
+/* =========================
+   Visual unify: search-row
+   ========================= */
+
+.search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-end;
+  width: 100%;
+  padding: 12px;
+  background-color: rgba(26,42,58,0.03);
+  border: 1px solid rgba(26,42,58,0.06);
+  border-radius: calc(var(--border-radius, 8px) + 2px);
+  box-shadow: 0 4px 10px rgba(10,20,30,0.03);
+}
+
+/* Mantener entrada JSN/GOK coherente y visible */
+.input-group {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex: 1 1 360px;
+  min-width: 220px;
+}
+
+#search-input {
+  flex: 1 1 auto;
+  padding: 8px 10px;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: #fff;
+}
+#search-input:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 4px 8px rgba(0,120,212,0.08);
+  outline: none;
+}
+
+/* Botón de búsqueda principal */
+#search-button {
+  background: #1a2a3a;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  
+}
+
+
+/* Bloque de fechas (sigue siendo .input-group2) */
+.input-group2 {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex: 0 1 auto;
+  min-width: 360px;
+}
+
+/* Cada campo fecha (label encima del control) */
+.date-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 180px;
+}
+.date-field label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--dark-color);
+  opacity: 0.95;
+}
+.date-field input[type="datetime-local"] {
+  padding: 8px 10px;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 0.95rem;
+}
+.date-field input[type="datetime-local"]:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 4px 8px rgba(0,120,212,0.08);
+  outline: none;
+}
+
+/* Separador estético */
+.sep {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.02));
+  border-radius: 2px;
+}
+
+/* Botón Search by Range */
+#search-range-button {
+  background: #1a2a3a;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 6px 14px rgba(0,120,212,0.12);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+#search-range-button:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0,120,212,0.16); }
+
+/* Responsive: apilar en pantallas pequeñas */
+@media (max-width: 900px) {
+  .search-row { flex-direction: column; align-items: stretch; padding: 10px; }
+  .input-group, .input-group2 { flex-direction: column; align-items: stretch; gap: 10px; }
+  .sep { display: none; }
+}
+/* =============================
+   Unificar JSN/GOK + Rango Fechas
+   ============================= */
+
+/* Hacemos que la sección entera sea un solo bloque */
+.search-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+/* Contenedor visual unificado para input-group e input-group2 */
+.search-row-unified {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    background-color: rgba(26,42,58,0.03);
+    border: 1px solid rgba(26,42,58,0.06);
+    border-radius: calc(var(--border-radius, 8px) + 2px);
+    padding: 14px;
+    box-shadow: 0 4px 10px rgba(10,20,30,0.03);
+    width: 100%;
+}
+
+/* Mantener input-group estilo */
+.input-group {
+    display: flex;
+    gap: 8px;
+    flex: 1 1 250px;
+    margin-top: -50px;
+    align-items: center;
+}
+
+#search-input {
+    flex: 1 1 auto;
+    padding: 8px 10px;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background: #fff;
+    
+}
+#search-input:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 4px 8px rgba(0,120,212,0.08);
+    outline: none;
+}
+
+#search-button {
+    background: #1a2a3a;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    
+}
+
+
+/* input-group2 en la misma fila */
+.input-group2 {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex: 0 1 auto;
+}
+
+.date-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 180px;
+}
+.date-field label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--dark-color);
+    opacity: 0.95;
+}
+.date-field input[type="datetime-local"] {
+    padding: 8px 10px;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 8px;
+    background: #fff;
+    font-size: 0.95rem;
+}
+.date-field input[type="datetime-local"]:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 4px 8px rgba(0,120,212,0.08);
+    outline: none;
+}
+
+.sep {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.02));
+    border-radius: 2px;
+}
+
+#search-range-button {
+    background: #1a2a3a;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 6px 14px rgba(0,120,212,0.12);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+#search-range-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,120,212,0.16);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .search-row-unified {
+        align-items: center;
+        width: 100%; /* Asegura que ocupe todo el ancho */
+        max-width: none;
+    }
+    .input-group2 {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .sep { display: none; }
+}
+
+/*ESTILOS PARA SEARCH BY RANGE */
+:root{
+  --primary-color: #1a2a3a;
+  --secondary-color: #0078d4;
+  --accent-color: #e74c3c;
+  --success-color: #2ecc71;
+  --warning-color: #f39c12;
+  --light-color: #f8f9fa;
+  --card-bg: #ffffff;
+  --muted: #6b7280;
+}
+
+.range-results {
+  background: transparent;
+  margin: 16px 0;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.range-results-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+}
+
+.range-results-header h2 {
+  margin:0;
+  font-size:1.05rem;
+  color:var(--primary-color);
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+.close-range-btn {
+  background: transparent;
+  border: none;
+  font-size: 1rem;
+  color: #162434;
+  cursor: pointer;
+  padding:6px;
+  border-radius:6px;
+}
+.close-range-btn:hover { background: rgba(0,0,0,0.04); }
+
+.range-results-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+/* Tarjeta por JSN */
+.range-card {
+  background: var(--card-bg);
+  border-radius: 10px;
+  box-shadow: 0 6px 14px rgba(26,42,58,0.06);
+  padding: 12px;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+  border: 1px solid rgba(26,42,58,0.04);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.range-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(26,42,58,0.08);
+}
+
+.range-card .jsn {
+  font-weight:700;
+  color: var(--primary-color);
+  font-size: 0.98rem;
+}
+
+.range-card .meta {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  color:var(--muted);
+  font-size:0.88rem;
+}
+
+.status-badge {
+  padding:4px 8px;
+  border-radius: 999px;
+  font-weight:600;
+  font-size:0.78rem;
+  display:inline-block;
+}
+
+/* Colores status */
+.status-success { background: rgba(46,204,113,0.12); color: var(--success-color); border:1px solid rgba(46,204,113,0.15); }
+.status-error   { background: rgba(231,76,60,0.10); color: var(--accent-color); border:1px solid rgba(231,76,60,0.12); }
+.status-warning { background: rgba(243,156,18,0.10); color: var(--warning-color); border:1px solid rgba(243,156,18,0.12); }
+.status-unknown { background: rgba(0,0,0,0.04); color: var(--muted); border:1px solid rgba(0,0,0,0.04); }
+
+.range-card .station { font-weight:600; color:var(--secondary-color); font-size:0.9rem; }
+.range-card .time { font-size:0.78rem; color:var(--muted); text-align:right; }
+.range-results-footer { margin-top:8px; color: black; font-size:0.82rem; }
+
+.btn-back {
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.btn-back:hover {
+    background-color: var(--primary-color);
+}
+
+#close-range-results {
+    display: none !important;
+}
+
+#back-to-range {
+    position: relative;
+    z-index: 9999;
+}
+
+#back-to-range .btn-back {
+    position: relative;
+    z-index: 10000;
+}
+  
+.range-card-list {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.pagination-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.pagination-controls button {
+    padding: 6px 12px;
+    border: none;
+    background: #0078d7;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.pagination-controls button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.additional-info .info-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.additional-info .info-item {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    padding: 4px 0;
+}
+
+.additional-info .label {
+    font-weight: bold;
+    color: #333;
+}
+
+.additional-info .value {
+    color: #555;
+}
+
+.range-results-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.range-card {
+    width: 100%;
+    margin-left: 0; /* ya no centrada */
+    margin-right: 0;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+
+/* Cards en blanco por defecto */
+.range-card {
+    background-color: #fff;
+    border-left: 5px solid transparent; /* espacio para la barra */
+    transition: border-color 0.3s ease;
+}
+
+/* Hover con barra de color según estatus */
+.range-card.status-success:hover {
+    border-left-color: #28a745; /* verde */
+}
+
+.range-card.status-error:hover {
+    border-left-color: #dc3545; /* rojo */
+}
+
+.range-card.status-warning:hover {
+    border-left-color: #ffc107; /* amarillo/naranja */
+}
+
+.range-card.status-unknown:hover {
+    border-left-color: #6c757d; /* gris */
+}
+
+/* Estilo para el contenedor del formulario de rango */
+.range-search-container {
+    display: none; /* Inicialmente oculto */
+    margin-top: 20px;
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Cuando el contenedor se muestra */
+.range-search-container.visible {
+    display: block;
+}
+
+/* Estilo para el botón de búsqueda por rango */
+.btn-toggle-range {
+    margin-left: 10px;
+    padding: 10px;
+    font-size: 14px;
+    background-color: #162434;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-toggle-range:hover {
+    background-color: #162434;
+}
+/* -------------------------
+   Range results: card-style table
+   ------------------------- */
+
+.range-results-container {
+  /* espacio alrededor del "card" */
+  padding: 12px;
+}
+
+/* Hacemos que la propia tabla tenga el aspecto de card */
+.range-results-table {
+  width: 100%;
+  border-collapse: separate;    /* importante para que el border-radius funcione */
+  border-spacing: 0;
+  background: #ffffff;
+  border-radius: 12px;          /* bordes redondeados tipo card */
+  box-shadow: 0 8px 20px rgba(10, 25, 47, 0.08);
+  overflow: hidden;             /* recorta las esquinas redondeadas */
+  font-family: inherit;
+}
+
+/* Encabezado con fondo suave y texto destacado */
+.range-results-table thead th {
+  background-color: #f6f8fb;    /* color del header (ajusta si quieres) */
+  padding: 14px 18px;
+  text-align: left;
+  font-weight: 700;
+  color: #1a2a3a;
+  font-size: 0.95rem;
+  border-bottom: none;          /* quitamos líneas */
+}
+
+/* Celdas sin bordes internos, con padding cómodo */
+.range-results-table tbody td {
+  padding: 14px 18px;
+  border: none;                 /* quitamos todas las líneas internas */
+  vertical-align: middle;
+  font-size: 0.95rem;
+  color: #263238;
+}
+
+/* Separador suave entre filas: muy tenue y solo visual (opcional) */
+.range-results-table tbody tr + tr td {
+  /* Si prefieres SIN separación, comenta esta regla. */
+  border-top: 1px solid rgba(34, 47, 62, 0.04);
+}
+
+/* Hover para indicar clicable (mantiene diseño limpio) */
+.range-results-table tbody tr:hover {
+  background-color: rgba(14, 60, 120, 0.04);
+  cursor: pointer;
+}
+
+/* Estilo de los estados (usa las clases que ya crea el JS: status-success, status-error, etc.) */
+.range-results-table td.status-success {
+  color: #0f9d58;               /* color verde */
+  font-weight: 700;
+}
+
+.range-results-table td.status-error {
+  color: #d32f2f;               /* color rojo */
+  font-weight: 700;
+}
+
+.range-results-table td.status-warning,
+.range-results-table td.status-unknown {
+  color: #f59e0b;               /* amarillo/naranja */
+  font-weight: 700;
+}
+
+/* Opcional: transformar el texto de status en "pill" visual si quieres */
+.range-results-table td.status-success,
+.range-results-table td.status-error,
+.range-results-table td.status-warning,
+.range-results-table td.status-unknown {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Si quieres que la columna JSN tenga texto monospace (opcional) */
+.range-results-table td:first-child {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+}
+
+/* Estilos para el bloque de paginación (si está presente) */
+.range-results-container .pagination-controls {
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  align-items:center;
+  margin-top: 12px;
+}
+.range-results-container .pagination-controls button {
+  padding:8px 12px;
+  border-radius:8px;
+  border:1px solid rgba(10,20,30,0.06);
+  background:#fff;
+  cursor:pointer;
+}
+.range-results-container .pagination-controls button:disabled {
+  opacity:0.5;
+  cursor:not-allowed;
+}
+
+
+/* Fix: ensure pagination arrows/buttons are visible */
+.range-results-container .pagination-controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 12px;
+  position: relative;   /* para z-index funcionar */
+  z-index: 3;
+}
+
+/* Botones: color forzado, sombra y contraste */
+.range-results-container .pagination-controls button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(10,20,30,0.06);
+  background: #ffffff;
+  color: #1a2a3a !important;       /* fuerza color legible */
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(10,25,47,0.04);
+  min-width: 72px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Si los botones están deshabilitados */
+.range-results-container .pagination-controls button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Si usas iconos <i> o <svg> dentro del botón, heredan el color */
+.range-results-container .pagination-controls button i,
+.range-results-container .pagination-controls button svg {
+  color: inherit;
+  font-size: 0.95rem;
+}
+
+/* Aseguramos que no se corte por overflow de un ancestro */
+.range-results-container, .range-results-container * {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Status box: status text + timestamp inside one "card" */
+.range-results-table td.range-status-cell {
+  padding: 16px 18px;
+  border: none;
+  vertical-align: middle;
+}
+
+/* El recuadro que contiene estado + timestamp */
+.range-results-table .status-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* texto a la izquierda, fecha a la derecha */
+  gap: 12px;
+  padding: 10px 14px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(10, 25, 47, 0.06);
+  border: 1px solid rgba(10,20,30,0.06);
+  min-width: 200px;
+}
+
+/* Texto del estado */
+.range-results-table .status-box .status-text {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #1a2a3a;
+  white-space: nowrap;
+}
+
+/* Timestamp: más pequeño y con color tenue (alineado a la derecha dentro del box) */
+.range-results-table .status-box .status-ts {
+  font-size: 0.82rem;
+  color: #566066;
+  white-space: nowrap;
+  opacity: 0.95;
+}
+
+/* Colores por estado: usa las mismas clases que genera el JS */
+.range-results-table .status-box.status-success {
+  border-left: 6px solid #0f9d58;
+}
+.range-results-table .status-box.status-error {
+  border-left: 6px solid #d32f2f;
+}
+.range-results-table .status-box.status-warning {
+  border-left: 6px solid #f59e0b;
+}
+.range-results-table .status-box.status-unknown {
+  border-left: 6px solid #9e9e9e;
+}
+
+/* Hover de fila: suaviza el fondo sin romper el box */
+.range-results-table tbody tr:hover {
+  background-color: rgba(14, 60, 120, 0.03);
+  cursor: pointer;
+}
+
+/* Ajustes para que la tabla mantenga el aspecto "card" general */
+.range-results-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: transparent;
+  font-family: inherit;
+}
+
+/* Encabezados estilo card */
+.range-results-table thead th {
+  background-color: transparent;
+  padding: 12px 18px;
+  font-weight: 700;
+  color: #1a2a3a;
+  text-align: left;
+}
+
+/* Celda JSN / Station */
+.range-results-table td.range-jsn,
+.range-results-table td.range-station {
+  padding: 16px 18px;
+  border: none;
+  vertical-align: middle;
+  color: #263238;
+  font-size: 0.95rem;
+}
+
+/* Responsive: en pantallas estrechas apilamos el contenido dentro del status-box */
+@media (max-width: 680px) {
+  .range-results-table .status-box {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .range-results-table .status-box .status-ts {
+    align-self: flex-end;
+    font-size: 0.78rem;
+  }
+}
+
+/* Forzar ancho fijo de la columna Status */
+.range-results-table th:nth-child(3),
+.range-results-table td.range-status-cell {
+  width: 300px;       /* ajusta el valor: 160px, 140px, etc. */
+  max-width: 300px;
+  text-align: center; /* opcional, centra contenido */
+  white-space: nowrap; /* evita que el texto haga wrap */
+}
+
+/* Opcional: si quieres que el status-box también se adapte */
+.range-results-table .status-box {
+  width: 100%;           /* ocupa todo el ancho asignado a la celda */
+  min-width: unset;      /* eliminamos el min-width:200px que puse antes */
+  max-width: 100%;       /* que no crezca más de la celda */
+  justify-content: space-between;
+  padding: 6px 8px;      /* un poco más compacto */
+}
+
+/* Controls arriba de la tabla */
+.range-controls {
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:10px;
+  margin-bottom:10px;
+  padding: 6px 4px;
+  width: 100%;
+}
+
+.range-controls-label {
+  font-size: 0.92rem;
+  color: #37474f;
+  font-weight: 600;
+}
+
+.range-controls-select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(10,20,30,0.06);
+  background: #fff;
+  font-size: 0.92rem;
+  min-width: 80px;
+  box-shadow: 0 3px 8px rgba(10,25,47,0.03);
+  cursor: pointer;
+}
+
+/* Asegurar que el select no golpee el diseño "card" */
+.range-results-container .range-controls,
+.range-results-container .range-controls * {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/*mismo estilo que traceability results y process information*/
+/* =========================
+   Tabla: header estilo "Traceability Results" (azul marino)
+   ========================= */
+
+/* Aseguramos que la tabla sea un "card" y recorte esquinas */
+.range-results-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #ffffff; /* cuerpo blanco del card */
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(10, 25, 47, 0.08);
+  overflow: hidden; /* importante para que el header redondeado recorte bien */
+  font-family: inherit;
+}
+
+/* Header: mismo look azul marino y texto blanco */
+.range-results-table thead th {
+  background-color:  #19283a;    /* color navy: cámbialo si quieres exactamente el mismo */
+  color: #ffffff;
+  padding: 14px 18px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-align: left;
+  border-bottom: none;          /* quitamos línea bajo el header */
+}
+
+/* Redondeo solo en las esquinas superiores del header */
+.range-results-table thead th:first-child {
+  border-top-left-radius: 12px;
+}
+.range-results-table thead th:last-child {
+  border-top-right-radius: 12px;
+}
+
+/* Si tienes 3 columnas y quieres redondear el centro también (seguro no afecta) */
+.range-results-table thead tr th {
+  border-right: none;
+}
+
+/* Mantener cuerpo limpio (sin fondo gris ni líneas fuertes) */
+.range-results-table tbody td {
+  background: #ffffff;
+  padding: 12px 18px;
+  vertical-align: middle;
+  border: none;
+  color: #263238;
+}
+
+/* Si quieres un separador muy tenue entre filas (opcional) */
+.range-results-table tbody tr + tr td {
+  border-top: 1px solid rgba(34, 47, 62, 0.04);
+}
+
+/* Hover suave para filas */
+.range-results-table tbody tr:hover {
+  background-color: rgba(14, 60, 120, 0.03);
+  cursor: pointer;
+}
+
+/* Asegura que el header destaque en móviles también */
+@media (max-width: 680px) {
+  .range-results-table thead th {
+    font-size: 0.9rem;
+    padding: 10px 12px;
+  }
+}
+
+
+/* Hover que resalta toda la "card" (fila) */
+.range-results-table tbody tr {
+  transition: transform 180ms ease, box-shadow 180ms ease;
+  will-change: transform;
+}
+
+/* Hover general: levanta la fila y cambia fondo de todas las celdas */
+.range-results-table tbody tr:hover {
+  transform: translateY(-4px);
+}
+
+/* Fondo suave para todas las celdas al hacer hover (simula el card completo) */
+.range-results-table tbody tr:hover td {
+  background-color: rgba(14, 60, 120, 0.03);
+  transition: background-color 180ms ease;
+}
+
+/* Redondeo en los extremos para que la fila parezca un card */
+.range-results-table tbody tr:hover td:first-child {
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+.range-results-table tbody tr:hover td:last-child {
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+/* Elevar y enfatizar el status-box dentro de la fila al hover */
+.range-results-table tbody tr:hover .status-box {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(10, 25, 47, 0.10);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+/* Asegura transiciones suaves en celdas y status-box */
+.range-results-table tbody td,
+.range-results-table .status-box {
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+/* Menor efecto en pantallas pequeñas para evitar solapamientos */
+@media (max-width: 700px) {
+  .range-results-table tbody tr:hover { transform: none; }
+  .range-results-table tbody tr:hover td { background-color: rgba(14, 60, 120, 0.02); }
+  .range-results-table tbody tr:hover .status-box { transform: none; box-shadow: 0 6px 14px rgba(10,25,47,0.06); }
+}
+
+.range-status-cell { text-align: center; vertical-align: middle; }
+.status-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  min-width: 64px;
+}
+
+/* clases útiles que tu script ya asigna: */
+/* quita todas las líneas de la tabla */
+.range-results-table {
+  border-collapse: collapse;
+}
+.range-results-table th,
+.range-results-table td {
+  border: none !important;
+}
+
+.range-results-table th,
+.range-results-table td {
+  padding: 6px 8px;        /* menos espacio vertical/horizontal */
+  font-size: 0.90rem;      /* texto un poco más pequeño */
+  line-height: 1.15;       /* controlar separación de líneas */
+  vertical-align: middle;
+}
+
+/* si usas badges */
+.range-status-cell .status-badge,
+.range-results-table .status-badge {
+  padding: 3px 6px;
+  font-size: 0.8rem;
+  min-width: 48px;
+}
+
+/* Anula colores de los status SOLO dentro de la tabla de resultados */
+.range-results-table td.range-status-cell .status-badge,
+.range-results-table td.range-status-cell .status-success,
+.range-results-table td.range-status-cell .status-error,
+.range-results-table td.range-status-cell .status-warning,
+.range-results-table td.range-status-cell .status-unknown {
+  background: transparent !important;
+  color: inherit !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  font-weight: 600;
+}
+
+/* --- Forzar tamaño legible del texto de Status SOLO en la tabla Results by Range --- */
+.range-results-table td.range-status-cell .status-badge,
+.range-results-table td.range-status-cell .status-text,
+.range-results-table td.range-status-cell span {
+  /* Ajusta el tamaño aquí (prueba 0.95rem, 1rem o 1.05rem) */
+  font-size: 0.95rem !important;
+  line-height: 1.2 !important;
+  font-weight: 600 !important;
+
+  /* Espaciado para que no se vea apretado */
+  padding: 1px 8px !important;
+  display: inline-block !important;
+  min-width: 56px !important;
+  text-align: center !important;
+
+  /* Quitar cualquier fondo/borde si usaste la opción B */
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: inherit !important;
+}
+
+/* Si quieres que quede exactamente como las celdas de texto de la tabla */
+.range-results-table td.range-status-cell {
+  vertical-align: middle;
+  font-size: 0.95rem; /* fallback si no aplica !important */
+}
+
+/* Si necesitas mayor tamaño, cambia font-size a 1rem o 1.05rem */
+
+
+
+
+/* Sparkline holder pequeño */
+#range-sparkline {
+  width: 100% !important;
+  height: 56px !important;
+  display: inline-block;
+}
+
+/* En pantallas pequeñas, ocultar sparkline si ocupa espacio */
+@media (max-width: 720px) {
+  #range-sparkline { display: none !important; }
+}
+
+
+/* Forzar mismo aspecto para los campos de rango */
+.same-as-jsn-gok,
+.search-input.same-as-jsn-gok {
+  height: 40px;               /* mismo alto que tu search box */
+  padding: 8px 12px;          /* mismo padding */
+  border-radius: 8px;         /* misma forma */
+  border: 1px solid #d0d5da;  /* mismo borde */
+  background: #fff;
+  font-size: 14px;
+  box-sizing: border-box;
+  min-width: 200px;           /* igualar ancho si hace falta */
+}
+
+/* enfoque (opcional, igual al style del buscador) */
+.same-as-jsn-gok:focus {
+  outline: none;
+  border-color: #4aa3ff;
+  box-shadow: 0 0 0 4px rgba(74,163,255,0.08);
+}
+
+/* Si tu buscador tiene icono dentro del input, evita que éste lo rompa */
+.datetime-input[readonly] {
+  cursor: pointer; /* indica que abre un selector */
+}
+
+/* Si hay un contenedor con display:flex que alinea los inputs, mantén su comportamiento */
+.input-group, .search-range {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+
+/* === Override: quitar hover/transition solamente para los botones de búsqueda === */
+#search-button,
+#search-range-button {
+  transition: none !important;
+  -webkit-transition: none !important;
+  -moz-transition: none !important;
+  will-change: auto !important;
+}
+
+#search-button:hover,
+#search-range-button:hover {
+  transform: none !important;
+  -webkit-transform: none !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  filter: none !important;
+  /* mantener el mismo background que el normal (evita cambios visuales al hover) */
+  background-color: #1a2a3a !important;
+  color: #fff !important;
+  cursor: pointer;
+}
+
+/* opcional: si tu #search-button tiene clases adicionales (input-group button), podemos forzarlo también */
+.input-group button#search-button,
+#search-button.input-group button {
+  transition: none !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* ---- Ajuste para alinear columnas y "pegar" ID a Station ---- */
+.range-results-table {
+  width: 100%;
+  border-collapse: collapse; /* asegura que th y td compartan columnas */
+  table-layout: auto;        /* mantiene comportamiento natural pero alineado */
+}
+
+/* Base para th/td: mismo padding y alineación vertical */
+.range-results-table th{
+  padding: 8px 12px;
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Hacemos la columna ID más compacta y cercana a Station */
+.range-results-table th:nth-child(2),
+.range-results-table td:nth-child(2) { /* columna ID */
+  padding-right: 6px;   /* menos espacio a la derecha */
+  padding-left: 6px;
+  width: 6ch;           /* ancho compacto (ajusta si quieres más) */
+  text-align: left;
+}
+
+/* Columna Station con menos espacio a la izquierda */
+.range-results-table th:nth-child(3),
+.range-results-table td:nth-child(3) { /* columna Station */
+  padding-left: 6px;
+  padding-right: 12px;
+  text-align: left;
+}
+
+/* Evitar que badges (status) empujen la tabla */
+
+
+/* Si la tabla se ve "apretada" en pantallas pequeñas, permite wrap en Station solamente */
+@media (max-width: 900px) {
+  .range-results-table th:nth-child(3),
+  .range-results-table td:nth-child(3) {
+    white-space: normal;
+  }
+}
+
+
+
+
+/* === Corrección: asegurar que CSS apunte a la columna Status (4ª columna) === */
+
+/* Forzar ancho razonable y alineación SOLO para la columna Status (4ª) */
+.range-results-table thead th:nth-child(4),
+.range-results-table tbody td.range-status-cell {
+  width: 100px;       /* ajusta a lo que necesites (ej. 160, 200, 220) */
+  max-width: 220px;
+  text-align: left;   /* alinea el contenido (no tocamos el título) */
+  white-space: nowrap; /* evitar wraps que rompan la alineación */
+  padding-left: 12px;  /* mismo padding que los demás cells */
+  padding-right: 12px;
+  vertical-align: middle;
+}
+
+/* Evitar que .status-box imponga un mínimo que desplace otras columnas */
+.range-results-table .status-box {
+  min-width: 0 !important;   /* permite que respete el ancho de la celda */
+  max-width: 100% !important;
+  box-sizing: border-box;
+  padding: 8px 10px; /* más compacto que antes */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Si usas status-text y status-ts dentro de status-box */
+.range-results-table .status-box .status-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 700;
+}
+
+.range-results-table .status-box .status-ts {
+  font-size: 0.82rem;
+  color: #566066;
+  white-space: nowrap;
+}
+
+/* Asegura que el padding de th y td coincida (evita salto visual) */
+.range-results-table thead th,
+.range-results-table tbody td {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  padding-left: 18px;
+  padding-right: 18px;
+  vertical-align: middle;
+}
+
+/* Si hay reglas conflictivas antiguas, esta las neutraliza para status */
+.range-results-table td.range-status-cell,
+.range-results-table td.range-status-cell * {
+  min-width: 0 !important;
+}
+
+
+/* Mini barra de progreso para Search by Range */
+.range-progress{
+  position: relative;
+  width: 100%;
+  height: 6px;
+  background: rgba(0,0,0,0.08);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 8px;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.06);
+}
+
+.range-progress-bar{
+  height: 100%;
+  width: 0%;
+  background: var(--secondary-color, #0078d4);
+  transition: width .25s ease;
+}
+
+.range-progress-label{
+  position: absolute;
+  top: -18px;
+  right: 0;
+  font-size: 12px;
+  color: var(--text-color, #333);
+  opacity: .8;
+  user-select: none;
+}
+
+/* Estados opcionales */
+.range-progress.is-error .range-progress-bar{
+  background: var(--accent-color, #e74c3c);
+}
+.range-progress.is-done .range-progress-bar{
+  background: var(--success-color, #2ecc71);
+}
+
+
+
+
+
+.range-progress{position:relative;width:100%;height:6px;background:rgba(0,0,0,0.08);border-radius:999px;overflow:hidden;margin-top:8px;box-shadow:inset 0 1px 2px rgba(0,0,0,0.06)}
+.range-progress-bar{height:100%;width:0%;background:var(--secondary-color,#0078d4);transition:width .25s ease}
+.range-progress-label{position:absolute;top:-18px;right:0;font-size:12px;color:var(--text-color,#333);opacity:.8;user-select:none}
+.range-progress.is-error .range-progress-bar{background:var(--accent-color,#e74c3c)}
+.range-progress.is-done .range-progress-bar{background:var(--success-color,#2ecc71)}
+.hidden{display:none!important}
+
+
+
+/* Fix: que el buscador no se salga del card */
+.search-row-unified .input-group { 
+  margin-top: 0 !important;
+}
+
+
+/* Compactar ligeramente el alto del buscador */
+.search-row-unified { 
+  padding: 10px;  /* antes 14px */
+}
+
+.search-row-unified .input-group input {
+  padding: 6px 10px;     /* antes ~8px 10px */
+  font-size: 0.9rem;     /* antes 0.95rem */
+}
+
+.search-row-unified .input-group button,
+#toggle-range-panel {
+  padding: 0 10px;       /* hace el botón más angosto */
+  height: 34px;          /* alto contenido */
+  border-radius: 8px;    /* igual a tu estilo */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #162434;
+}
+
+
+/* ——— Input más corto y centrado dentro del card ——— */
+.search-row-unified .input-group { 
+  margin-top: 0 !important;       /* evita que flote hacia arriba */
+  justify-content: center;         /* centra input + botones dentro del grupo */
+  flex: 1 1 250px;                 /* mantenemos el comportamiento responsivo */
+}
+
+/* Controla el ancho del cuadro de texto (ajusta 420px a tu gusto) */
+.search-row-unified .input-group #search-input {
+  flex: 0 1 420px !important;      /* deja de ocupar todo el ancho */
+  max-width: 420px;
+  width: 100%;
+}
+
+/* Que los botones no estiren el contenedor */
+#search-button,
+#toggle-range-panel {
+  flex: 0 0 auto;
+}
+
+
+
+
+
+
+/* ====== Modo compacto vs expandido para el buscador ====== */
+:root {
+  /* Ajusta este ancho para el modo compacto */
+  --search-card-width: 520px;
+}
+
+/* El contenedor comparte el ancho con el card */
+.search-container {
+  margin: 0 auto;
+  transition: width .25s ease;
+}
+
+/* MODO COMPACTO (panel oculto) */
+.search-container.compact {
+  width: min(100%, var(--search-card-width));
+}
+
+/* MODO EXPANDIDO (panel visible) — como el estilo largo de antes */
+.search-container.expanded {
+  width: 100%;
+}
+
+/* El card ocupa el 100% del contenedor en ambos modos */
+.search-row-unified {
+  width: 100%;
+  transition: all .2s ease;
+}
+
+/* Siempre anulamos el empuje hacia arriba del input */
+.search-row-unified .input-group {
+  margin-top: 0 !important;
+}
+
+/* Alineación y tamaño del input según el modo */
+.search-container.compact .input-group {
+  justify-content: center; /* centrado en compacto */
+}
+
+.search-container.expanded .input-group {
+  justify-content: flex-start; /* como antes, a la izquierda */
+}
+
+/* INPUT corto en compacto */
+.search-container.compact #search-input {
+  flex: 0 1 420px;
+  max-width: 420px;
+  width: 100%;
+}
+
+/* INPUT fluido en expandido (ocupa disponible, como antes) */
+.search-container.expanded #search-input {
+  flex: 1 1 auto;
+  max-width: none;
+}
+
+/* Panel de rango: en compacto se va abajo y centrado; en expandido en línea/izquierda */
+.search-container.compact .input-group2 {
+  flex-basis: 100%;
+  justify-content: center;
+}
+
+.search-container.expanded .input-group2 {
+  flex-basis: auto;
+  justify-content: flex-start;
+}
+
+/* Posicionar controles de tabla (Items per page) en la esquina sup. derecha del container */
+.range-results-container { position: relative; }
+
+.range-results-container .table-controls {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 5; /* por encima del header interno si hace falta */
+  background: transparent; /* o #fff si prefieres un pill */
+  padding: 0;
+  border-radius: 8px;
+}
+
+/* Ajuste visual opcional del label */
+.range-results-container .table-controls label {
+  font-weight: 500;
+  opacity: .9;
+}
+
+/* --- FIX: Cards sin scroll en results-grid --- */
+.results-grid{
+  height: auto !important;
+  overflow: visible !important;
+  grid-template-columns: 3.2fr 3.2fr 3fr; /* 2 primeras más anchas */
+  gap: 38px;
+}
+
+.card{
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.card .card-body{
+  overflow: visible !important;
+}
+
+
+
+
+/* === Widen center/right cards a bit (desktop) === */
+@media (min-width: 1300px) {
+  .results-grid {
+    /* Col 1 (Part) normal, Col 2 y 3 (Station & Marriage) un poco más anchas */
+    grid-template-columns: minmax(300px, 1fr) minmax(340px, 1.08fr) minmax(340px, 1.08fr) !important;
+  }
+}
+
+
+/* === Ajuste fino: centro y derecha un poco más anchas (desktop) === */
+@media (min-width: 1024px) {
+  .results-grid {
+    /* Izquierda normal; centro y derecha +10% */
+    grid-template-columns: 1fr 1.1fr 1.1fr !important;
+    /* Bajamos un poco el espacio entre columnas para ganar ancho visual */
+    gap: 24px !important; /* antes 38px */
+  }
+}
+
+
+
+/* === Override final para el layout de las 3 tarjetas (desktop) === */
+@media (min-width: 1024px) {
+  .results-grid {
+    /* Izquierda normal; centro y derecha un poco más anchas */
+    grid-template-columns: minmax(300px, 1fr) minmax(340px, 1.12fr) minmax(340px, 1.12fr) !important;
+    gap: 24px !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  /* Anula anchos inline que deja el JS (localStorage) */
+  .results-grid .card { width: auto !important; }
+}
+
+/* ===== Production & Stats Panel ===== */
+.stats-panel { display: grid; gap: 12px; margin-bottom: 12px; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(6, minmax(120px,1fr));
+  gap: 10px;
+}
+.kpi-card{
+  background:#fff; border-radius:12px; box-shadow: 0 8px 20px rgba(10,25,47,.08);
+  padding:12px 14px; border:1px solid rgba(0,0,0,.05);
+}
+.kpi-label{ font-size:.8rem; opacity:.75; margin-bottom:4px; }
+.kpi-value{ font-size:1.2rem; font-weight:700; }
+
+.stats-card{
+  background:#fff; border-radius:12px; box-shadow: 0 8px 20px rgba(10,25,47,.08);
+  border:1px solid rgba(0,0,0,.05); padding:10px 12px;
+}
+.stats-title{
+  font-weight:700; font-size:1rem; margin-bottom:8px; color:#1a2a3a;
+}
+.stats-table thead th{ background-color:#19283a; color:#fff; } /* combina con tu header navy */
+
+.charts-row{
+  display:grid; grid-template-columns: 1fr 1fr; gap:12px; min-height:220px;
+}
+.chart-card{
+  background:#fff; border-radius:12px; box-shadow: 0 8px 20px rgba(10,25,47,.08);
+  border:1px solid rgba(0,0,0,.05); padding:10px 12px; min-height:240px;
+}
+.chart-card canvas{ width:100%; height:200px; display:block; }
+
+/* Responsive */
+@media (max-width: 980px){
+  .kpi-grid{ grid-template-columns: repeat(3,minmax(140px,1fr)); }
+  .charts-row{ grid-template-columns: 1fr; }
+}
+
+/* ===== Overlay de Estadística ===== */
+#stats-overlay{
+  position: fixed; inset: 0; z-index: 9999;
+  background: #f7f9fc;
+  display: grid; grid-template-rows: auto 1fr;
+}
+.stats-overlay-bar{
+  display:flex; align-items:center; gap:12px;
+  padding:10px 14px;
+  background:#19283a; color:#fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,.15);
+}
+.stats-overlay-bar .title{
+  font-weight:700; font-size:1rem;
+}
+.stats-overlay-body{
+  padding:14px; overflow:auto;
+}
+
+/* Botones */
+.btn-stats{
+  margin-left:8px;
+  border-radius:10px; padding:8px 10px;
+  background:#0ea5e9; color:#fff; border:0; cursor:pointer;
+  box-shadow: 0 6px 16px rgba(14,165,233,.25);
+  font-weight:600;
+}
+.btn-stats:hover{ filter: brightness(1.05); }
+
+.back-btn{
+  background:#fff; color:#19283a;
+  border:0; padding:6px 10px; border-radius:8px;
+  cursor:pointer; font-weight:600;
+}
+.back-btn:hover{ filter: brightness(0.95); }
+
+
+
+/* Encabezados flex */
+.range-header-bar,
+.header-right,
+.headerRow { /* usa la clase real que tengas; si no, aplica a .range-header-bar */
+  display: flex;
+  align-items: center;
+}
+.range-header-bar {
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.05);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(10,25,47,.06);
+  margin-bottom: 10px;
+}
+.range-header-title { font-weight: 700; color: #1a2a3a; }
+
+/* Empuja .header-right al extremo derecho cuando esté dentro de un row flex */
+.header-right { margin-left: auto; gap: 8px; }
+
+/* Botón Ver estadística */
+.btn-stats{
+  border-radius:10px; padding:8px 10px;
+  background:#0ea5e9; color:#fff; border:0; cursor:pointer;
+  box-shadow: 0 6px 16px rgba(14,165,233,.25);
+  font-weight:600;
+}
+.btn-stats:hover{ filter: brightness(1.05); }
+
+/* ===== Tabla tipo dashboard (mix por estación) ===== */
+.dashboard-mix-table{
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(10,25,47,.06);
+}
+.dashboard-mix-table thead th{
+  background:#19283a; color:#fff; text-align:left; padding:10px;
+  font-weight:700; font-size:0.95rem;
+}
+.dashboard-mix-table tbody td{
+  background:#fff; padding:10px; border-bottom:1px solid rgba(0,0,0,.06);
+  vertical-align: middle;
+}
+.dashboard-mix-table tbody tr:last-child td{ border-bottom: none; }
+
+.mix-station{ font-weight:700; color:#1a2a3a; min-width: 160px; }
+
+.mix-bar-cell{ width: 50%; }
+.mix-bar{
+  height: 18px; width: 100%;
+  background: #eef2f6; border-radius: 10px;
+  overflow: hidden; display:flex;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.04);
+}
+.seg{ display:block; height:100%; }
+.seg-success{ background:#22c55e; }  /* verde */
+.seg-failed { background:#ef4444; }  /* rojo */
+.seg-unknown{ background:#f59e0b; }  /* amarillo */
+
+.mix-counts{ min-width: 140px; }
+.mix-count b{ font-weight:800; }
+.mix-sub{ font-size: .85rem; opacity:.8; }
+
+.mix-yield .pill{
+  display:inline-block; padding:6px 10px; border-radius: 999px;
+  font-weight:700; font-size: .9rem; color:#123;
+  background:#e2e8f0;
+}
+.mix-yield .pill.ok{ background:#dcfce7; }
+.mix-yield .pill.warn{ background:#fee2e2; }
+
+/* Leyenda inferior */
+.mix-legend{
+  display:flex; gap:16px; align-items:center; margin-top:8px; font-size:.9rem;
+  color:#34495e;
+}
+.mix-legend .dot{
+  width:10px; height:10px; border-radius:50%; display:inline-block; margin-right:6px;
+}
+.dot-success{ background:#22c55e; }
+.dot-failed { background:#ef4444; }
+.dot-unknown{ background:#f59e0b; }
+
+/* Responsive */
+@media (max-width: 980px){
+  .mix-bar-cell{ width: 100%; }
+  .dashboard-mix-table thead th:nth-child(3),
+  .dashboard-mix-table thead th:nth-child(4),
+  .dashboard-mix-table tbody td:nth-child(3),
+  .dashboard-mix-table tbody td:nth-child(4){
+    display:none; /* versión compacta en móviles: solo Station + Mix bar */
+  }
+}
+
+/* ==== Tactical Dashboard (overlay de estadísticas) ==== */
+.kpi-dashboard{ display:grid; gap:12px; margin-bottom:12px; }
+.kpi-row{ display:grid; gap:12px; }
+.kpi-card{
+  background:#fff; border-radius:12px; border:1px solid rgba(0,0,0,.05);
+  box-shadow:0 8px 20px rgba(10,25,47,.08); padding:12px;
+}
+.kpi-card h3{ font-size:1rem; margin:0 0 8px; color:#1a2a3a; display:flex; align-items:center; gap:8px; }
+.kpi-card .sub{ font-size:.85rem; opacity:.8; margin-top:6px; }
+
+.util-list, .oee-list{ display:grid; gap:8px; }
+.util-row, .oee-row{ display:flex; align-items:center; gap:10px; }
+.util-name, .oee-name{ width:64px; font-weight:700; color:#1a2a3a; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+.util-bar, .oee-bar{ flex:1; height:18px; background:#eef2f6; border-radius:10px; overflow:hidden; position:relative; }
+.util-fill{ position:absolute; left:0; top:0; bottom:0; width:0; background:#0ea5e9; }
+.oee-stacks{ display:flex; width:100%; height:100%; }
+.oee-a{ background:#60a5fa; } /* Availability (azul) */
+.oee-p{ background:#22c55e; } /* Performance (verde) */
+.oee-q{ background:#f59e0b; } /* Quality (amarillo) */
+
+.oee-pill{ min-width:58px; text-align:right; font-weight:800; color:#0f172a; }
+
+.leadtime-wrap{ height:240px; position:relative; }
+#chart-leadtime, #chart-delivery,
+#gauge-line-1, #gauge-line-2, #gauge-line-3{ width:100%; height:200px; display:block; }
+
+/* KPI mini cards (segunda fila) */
+.kpi-mini{ display:grid; grid-template-columns: repeat(5, 1fr); gap:12px; }
+.kpi-center{ display:flex; align-items:center; justify-content:center; height:180px; position:relative; }
+.kpi-center .kpi-label{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-weight:800; font-size:1.2rem; color:#0f172a;
+}
+.kpi-number{ font-size:2rem; font-weight:900; color:#0f172a; }
+.kpi-trend{ font-weight:800; }
+.kpi-trend.up{ color:#22c55e; }
+.kpi-trend.down{ color:#ef4444; }
+
+/* Responsive */
+@media (max-width: 1100px){
+  .kpi-mini{ grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 800px){
+  .kpi-row{ grid-template-columns: 1fr !important; }
+  .kpi-mini{ grid-template-columns: 1fr; }
+}
+
+
+#view-stats-button {
+  background-color: #192739;  
+  color: white;
+  border: none;
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  gap: 8px;
+}
+
+#open-pph-from-stats {
+  background-color: #192739;
+  color: white;
+}
+
+.stats-subtitle {
+  font-size: 1.875rem;
+  font-weight: 600;
+  color: #595959;
+  margin: 0 0 16px 0;
+  text-align: center;
+}
+
+/* Aplica a View Statistics en el thead */
+#view-stats-button {
+  background: none;          /* elimina fondo gris */
+  border: none;              /* quita borde */
+  padding: 0;                /* quita padding extra */
+  margin: 0;                 /* evita separación rara */
+  font: inherit;             /* hereda tipografía del thead */
+  color: inherit;            /* hereda color del texto */
+  cursor: pointer;           /* mantiene puntero clickable */
+  text-align: left;          /* alinea igual que los th */
+}
+
+.stats-section{
+  background:#fff;
+  border-radius:12px;
+  box-shadow:0 1px 4px rgba(0,0,0,.06);
+  padding:12px;
+  position:relative;           /* <= necesario para posicionar el logo dentro */
+}
+.brand-corner{
+  position:absolute;
+  top:-20px;
+  left:12px;
+  height:170px;
+  opacity:.9;
+  pointer-events:none;
+}
+
+.brand-corner { display: none !important; }
+
+
+/* círculo de progreso */
+.mh-ring{--pct:0; position:relative; width:42px; height:42px; border-radius:50%;
+  background: conic-gradient(#3b82f6 calc(var(--pct)*1%), #303030 0);
+  display:inline-grid; place-items:center}
+.mh-ring-inner{width:30px; height:30px; border-radius:50%; background:#121212}
+#mh-pct{position:absolute; font-size:.75rem; color:#e5e7eb}
+
+
+
+/* círculo de progreso del modal nuevo */
+.mh-ring{--pct:0; position:relative; width:42px; height:42px; border-radius:50%;
+  background: conic-gradient(#3b82f6 calc(var(--pct)*1%), #303030 0);
+  display:inline-grid; place-items:center}
+.mh-ring-inner{width:30px; height:30px; border-radius:50%; background:#121212}
+#mh-pct{position:absolute; font-size:.75rem; color:#e5e7eb}
+
+
+  /* Centrar los botones de SweetAlert2 en toda la app */
+  .swal2-container .swal2-actions{
+    justify-content: center !important;
+    width: 100% !important;
+    gap: 8px !important;
+  }
+  .swal2-container .swal2-actions .swal2-styled:only-child{
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .swal2-container .swal2-actions .swal2-styled{
+    margin: 0 6px !important;
+  }
+  @media (max-width: 520px){
+    .swal2-container .swal2-actions{ flex-wrap: wrap !important; }
+  }
+
+/* Fuerza centrado de acciones de SweetAlert2 (para usar con customClass) */
+.swal2-actions-center{
+  justify-content: center !important;
+  width: 100% !important;
+  gap: 8px !important;
+}
+.swal2-actions-center .swal2-styled:only-child{
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* ===== SweetAlert2: force centered actions (robust CSS) ===== */
+.swal2-popup .swal2-actions,
+.swal2-container .swal2-actions {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  gap: 8px !important;
+  margin: 1.25em auto 0 !important; /* preserve default top margin but center horizontally */
+  padding: 0 !important;
+}
+
+/* Single button perfectly centered */
+.swal2-popup .swal2-actions .swal2-styled:only-child,
+.swal2-container .swal2-actions .swal2-styled:only-child {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Remove any forced float/right margins coming from other themes */
+.swal2-popup .swal2-confirm,
+.swal2-popup .swal2-cancel,
+.swal2-container .swal2-confirm,
+.swal2-container .swal2-cancel {
+  float: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Ensure the actions line uses full modal width */
+.swal2-popup {
+  text-align: center; /* keep text head centered */
+}
+.swal2-popup .swal2-actions { text-align: center !important; }
+
+/* Nuclear SweetAlert2 center (CSS fallback) */
+.swal2-popup .swal2-actions,
+.swal2-container .swal2-actions{ display:block !important; text-align:center !important; width:100% !important; }
+.swal2-popup .swal2-actions .swal2-styled,
+.swal2-container .swal2-actions .swal2-styled{ display:inline-block !important; margin-left:auto !important; margin-right:auto !important; float:none !important; }
+
+/* Oculta cualquier botón Cancel o Deny de SweetAlert2 en toda la app */
+.swal2-cancel,
+.swal2-deny { display: none !important; }
+
+
+/* Ocultar SIEMPRE los botones Cancel y Deny en SweetAlert2 */
+.swal2-container .swal2-actions .swal2-cancel,
+.swal2-container .swal2-actions .swal2-deny {
+  display: none !important;
+}
+
+/* Asegurar que el botón OK quede centrado y sin floats raros */
+.swal2-container .swal2-actions {
+  justify-content: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+}
+.swal2-container .swal2-actions .swal2-confirm {
+  margin: 0 auto !important;
+  float: none !important;
+}
+
+
+/* Nunca mostrar Cancel ni Deny */
+.swal2-container .swal2-actions .swal2-cancel,
+.swal2-container .swal2-actions .swal2-deny,
+.swal2-popup     .swal2-actions .swal2-cancel,
+.swal2-popup     .swal2-actions .swal2-deny {
+  display: none !important;
+}
+
+/* Confirm centrado */
+.swal2-container .swal2-actions,
+.swal2-popup     .swal2-actions {
+  justify-content: center !important;
+  width: 100% !important;
+}
+.swal2-container .swal2-actions .swal2-confirm,
+.swal2-popup     .swal2-actions .swal2-confirm {
+  margin-left: auto !important;
+  margin-right: auto !important;
+  float: none !important;
+}
+
+
+/* Centrar siempre el OK de SweetAlert2 */
+.swal2-container .swal2-actions,
+.swal2-popup     .swal2-actions{
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+}
+.swal2-container .swal2-actions .swal2-confirm,
+.swal2-popup     .swal2-actions .swal2-confirm{
+  margin-left: auto !important;
+  margin-right: auto !important;
+  float: none !important;
+  display: inline-block !important;
+}
+
+
+/* SweetAlert2 — empuja el/los botones hacia abajo */
+.swal2-popup .swal2-actions,
+.swal2-container .swal2-actions{
+  margin-top: 28px !important;   /* súbele a 32–40px si quieres aún más espacio */
+}
+
+/* Un poco más de respiro general dentro del modal */
+.swal2-popup{
+  padding-bottom: 28px !important;
+}
+
+/* Mantén título y texto con márgenes agradables (opcional) */
+.swal2-title{
+  margin: 0.9em 0 0.45em !important;
+}
+.swal2-html-container{
+  margin: 0 1.6em 1.2em !important;
+}
+
+
+.swal-actions-low{ margin-top: 32px !important; }
+
+
+/* SweetAlert2 — espacio extra entre el texto y el botón OK */
+.swal2-popup .swal2-actions,
+.swal2-container .swal2-actions{
+  margin-top: 40px !important;   /* sube a 48px/56px si quieres aún más aire */
+}
+
+/* sin margen extra del texto, para que el espacio lo controle actions */
+.swal2-html-container{
+  margin-bottom: 0 !important;
+}
+
+/* un poco más de aire en la base del modal */
+.swal2-popup{
+  padding-bottom: 36px !important;
+}
+.swal-actions-low{ margin-top: 48px !important; }
+/* === SweetAlert2: más espacio encima del/los botones === */
+.swal2-popup .swal2-actions,
+.swal2-container .swal2-actions{
+  margin-top: 56px !important;   /* súbelo si lo quieres aún más abajo (64/72) */
+  justify-content: center !important;
+  width: 100% !important;
+}
+
+/* Clase utilitaria para usar desde JS cuando lo necesites */
+.swal-actions-low{ margin-top: 56px !important; }
+
+/* === SweetAlert2 ULTRA-FORCE (CSS merged): push actions lower & center === */
+.swal2-container .swal2-popup .swal2-actions{
+  margin: 72px auto 0 !important;   /* mueve el OK bien abajo; ajusta 64/72/80 */
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+}
+.swal-actions-deeper{ margin-top:72px !important; }
+.swal2-popup{ padding-bottom:44px !important; }
+.swal2-html-container{ margin-bottom:0 !important; }
+.swal2-container .swal2-actions .swal2-cancel,
+.swal2-container .swal2-actions .swal2-deny,
+.swal2-popup .swal2-actions .swal2-cancel,
+.swal2-popup .swal2-actions .swal2-deny{ display:none !important; }
+
+/* === SweetAlert2 GAP CSS (push OK lower by increasing text bottom margin) === */
+.swal-html-gap{ margin-bottom: 36px !important; }   /* << sube este valor si quieres aún más separación */
+.swal-actions-deeper{ justify-content: center !important; display:flex !important; width:100% !important; }
+.swal2-container .swal2-actions .swal2-cancel,
+.swal2-container .swal2-actions .swal2-deny{ display:none !important; }
+
+/* === SweetAlert2 — override final y único punto de verdad === */
+.swal2-popup .swal2-actions,
+.swal2-container .swal2-actions{
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  gap: 8px !important;
+
+  /* Separa el botón OK del texto (ajusta a tu gusto: 36–56px) */
+  margin: 48px auto 0 !important;
+}
+
+/* Un poco más de aire bajo el texto del modal */
+.swal2-html-container{
+  margin-bottom: 16px !important;
+}
+
+/* Por si algún tema/tema viejo reinyecta Cancel/Deny */
+.swal2-cancel, .swal2-deny{ display: none !important; }

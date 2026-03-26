@@ -1,0 +1,37 @@
+{
+  "name": "product-traceability-system",
+  "version": "1.0.0",
+  "description": "A web application for querying and displaying product traceability information from PostgreSQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "traceability",
+    "manufacturing",
+    "postgresql",
+    "web-app"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^7.1.0",
+    "chart.js": "^4.5.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.21.2",
+    "flatpickr": "^4.6.13",
+    "pg": "^8.11.3",
+    "sweetalert2": "^11.26.2",
+    "toastr": "^2.1.4",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "chokidar": "^4.0.3",
+    "nodemon": "^3.1.10"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
